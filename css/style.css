@@ -1,0 +1,269 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f5f9ef;
+    color: #333;
+}
+
+header {
+    background-color: #397d54;
+    color: white;
+    text-align: center;
+    padding: 35px 15px;
+}
+
+header h1 {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+nav {
+    background-color: #285c3d;
+    padding: 15px;
+    text-align: center;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 12px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #ffe69a;
+}
+
+.hero {
+    text-align: center;
+    padding: 100px 20px;
+    background-color: #e5f1dc;
+    min-height: 350px;
+}
+
+.hero h2 {
+    color: #285c3d;
+    font-size: 32px;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 18px;
+    margin-bottom: 30px;
+}
+
+.btn {
+    display: inline-block;
+    background-color: #397d54;
+    color: white;
+    padding: 13px 25px;
+    text-decoration: none;
+    border-radius: 8px;
+}
+
+.btn:hover {
+    background-color: #285c3d;
+}
+
+footer {
+    background-color: #285c3d;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+.food-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+    padding: 40px;
+}
+
+.food-card {
+    background-color: white;
+    padding: 30px;
+    text-align: center;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+}
+
+.food-card h2 {
+    color: #397d54;
+    margin-bottom: 15px;
+}
+
+.food-card p {
+    line-height: 1.7;
+}
+
+.food-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 15px;
+}
+
+/* Food Groups Page */
+
+.food-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 25px;
+    padding: 40px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.food-card {
+    background-color: white;
+    padding: 20px;
+    text-align: center;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+    transition: transform 0.3s;
+}
+
+.food-card:hover {
+    transform: translateY(-5px);
+}
+
+.food-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 15px;
+}
+
+.food-card h2 {
+    color: #397d54;
+    margin-bottom: 12px;
+}
+
+.food-card p {
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+/* Nutrition Details */
+
+.nutrition-section {
+    padding: 40px 20px;
+    text-align: center;
+}
+
+.nutrition-section h2 {
+    color: #397d54;
+    margin-bottom: 15px;
+}
+
+.nutrition-section p {
+    margin-bottom: 25px;
+}
+
+.table-container {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    max-width: 1100px;
+    margin: auto;
+    border-collapse: collapse;
+    background-color: white;
+}
+
+th {
+    background-color: #397d54;
+    color: white;
+    padding: 15px;
+}
+
+td {
+    padding: 14px;
+    border: 1px solid #ddd;
+}
+
+tr:nth-child(even) {
+    background-color: #eaf3e6;
+}
+
+/* Healthy Recipes */
+
+.recipe-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+    padding: 40px;
+}
+
+.recipe-card {
+    background-color: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.recipe-card h2 {
+    color: #397d54;
+    margin-bottom: 18px;
+}
+
+.recipe-card ul {
+    padding-left: 22px;
+    line-height: 1.8;
+    margin-bottom: 15px;
+}
+
+.recipe-card p {
+    line-height: 1.7;
+    margin-bottom: 12px;
+}
+
+.food-container {
+    display: block !important;
+    width: 100%;
+    max-width: 1250px;
+    margin: 30px auto;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.food-container > h2,
+.food-container > p {
+    display: block;
+    width: 100%;
+    text-align: center;
+}
+
+.food-grid {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+    width: 100%;
+    margin-top: 30px;
+}
+
+.food-card {
+    width: auto;
+    box-sizing: border-box;
+}
+
+@media (max-width: 800px) {
+    .food-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 550px) {
+    .food-grid {
+        grid-template-columns: 1fr;
+    }
+}

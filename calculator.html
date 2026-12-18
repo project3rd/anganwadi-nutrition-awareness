@@ -1,0 +1,276 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Quantity Calculator</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .calculator {
+            max-width: 850px;
+            margin: 35px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 3px 10px #ccc;
+        }
+
+        .calculator h2 {
+            text-align: center;
+            color: #367b39;
+        }
+
+        .calculator p {
+            text-align: center;
+            line-height: 1.8;
+        }
+
+        .calculator label {
+            display: block;
+            margin-top: 18px;
+            font-weight: bold;
+        }
+
+        .kannada {
+            display: block;
+            color: #555;
+            margin-top: 5px;
+            font-size: 15px;
+            font-weight: normal;
+        }
+
+        .calculator select,
+        .calculator input {
+            width: 100%;
+            padding: 12px;
+            margin-top: 8px;
+            border: 1px solid #aaa;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-size: 16px;
+        }
+
+        .calculator button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 25px;
+            background: #367b39;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 17px;
+            cursor: pointer;
+        }
+
+        .calculator button:hover {
+            background: #245c28;
+        }
+
+        #result {
+            margin-top: 25px;
+            padding: 18px;
+            background: #e8f5e9;
+            border-radius: 8px;
+            line-height: 1.9;
+        }
+
+        #result h3 {
+            color: #28652c;
+        }
+    </style>
+
+</head>
+
+<body>
+
+<header>
+    <h1>Quantity Calculator</h1>
+    <p>ಪ್ರಮಾಣ ಲೆಕ್ಕಾಚಾರ</p>
+</header>
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="foodgroups.html">Food Groups</a>
+    <a href="nutrition.html">Nutrition</a>
+    <a href="recipes.html">Recipes</a>
+    <a href="weeklymenu.html">Weekly Menu</a>
+    <a href="calculator.html">Quantity Calculator</a>
+    <a href="about.html">About Us</a>
+</nav>
+
+<div class="calculator">
+
+    <h2>
+        Recipe Quantity Calculator
+        <span class="kannada">ಅಡುಗೆ ಪದಾರ್ಥಗಳ ಪ್ರಮಾಣ ಲೆಕ್ಕಾಚಾರ</span>
+    </h2>
+
+    <p>
+        Enter the number of servings to calculate ingredient quantities.
+        <span class="kannada">
+            ಎಷ್ಟು ಜನರಿಗೆ ಆಹಾರ ತಯಾರಿಸಬೇಕು ಎಂಬ ಸಂಖ್ಯೆಯನ್ನು ನಮೂದಿಸಿ.
+            ಪದಾರ್ಥಗಳ ಪ್ರಮಾಣವನ್ನು ಲೆಕ್ಕಾಚಾರ ಮಾಡಬಹುದು.
+        </span>
+    </p>
+
+    <label for="recipe">
+        Select Recipe
+        <span class="kannada">ಅಡುಗೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ</span>
+    </label>
+
+    <select id="recipe">
+        <option value="ragi">Ragi Porridge | ರಾಗಿ ಗಂಜಿ</option>
+        <option value="khichdi">Vegetable Khichdi | ತರಕಾರಿ ಖಿಚಡಿ</option>
+        <option value="upma">Vegetable Upma | ತರಕಾರಿ ಉಪ್ಪಿಟ್ಟು</option>
+        <option value="dalrice">Dal Rice | ಬೇಳೆ ಅನ್ನ</option>
+        <option value="banana">Banana Milk Mash | ಬಾಳೆಹಣ್ಣು ಮತ್ತು ಹಾಲಿನ ಮಿಶ್ರಣ</option>
+        <option value="fruit">Mixed Fruit Bowl | ಮಿಶ್ರ ಹಣ್ಣಿನ ಬಟ್ಟಲು</option>
+    </select>
+
+    <label for="servings">
+        Number of Servings
+        <span class="kannada">ಊಟ ಮಾಡುವವರ ಸಂಖ್ಯೆ</span>
+    </label>
+
+    <input type="number" id="servings"
+           min="1" max="100" value="1"
+           placeholder="Enter number of servings">
+
+    <button onclick="calculateQuantity()">
+        Calculate Quantity | ಪ್ರಮಾಣ ಲೆಕ್ಕಾಚಾರ ಮಾಡಿ
+    </button>
+
+    <div id="result">
+        Your ingredient quantities will appear here.
+        <span class="kannada">
+            ಪದಾರ್ಥಗಳ ಪ್ರಮಾಣ ಇಲ್ಲಿ ಕಾಣಿಸುತ್ತದೆ.
+        </span>
+    </div>
+
+</div>
+
+<footer>
+    <p>Diet and Nutrition Awareness Tool for Anganwadi</p>
+    <p>ಆರೋಗ್ಯಕರ ಆಹಾರ – ಆರೋಗ್ಯಕರ ಜೀವನ</p>
+</footer>
+
+<script>
+
+    const recipes = {
+
+        ragi: {
+            name: "Ragi Porridge",
+            kannada: "ರಾಗಿ ಗಂಜಿ",
+            ingredients: [
+                ["Ragi flour", "ರಾಗಿ ಹಿಟ್ಟು", 25, "g", "ಗ್ರಾಂ"],
+                ["Water", "ನೀರು", 150, "ml", "ಮಿಲಿ"],
+                ["Milk", "ಹಾಲು", 50, "ml", "ಮಿಲಿ"]
+            ]
+        },
+
+        khichdi: {
+            name: "Vegetable Khichdi",
+            kannada: "ತರಕಾರಿ ಖಿಚಡಿ",
+            ingredients: [
+                ["Rice", "ಅಕ್ಕಿ", 25, "g", "ಗ್ರಾಂ"],
+                ["Moong dal", "ಹೆಸರುಬೇಳೆ", 15, "g", "ಗ್ರಾಂ"],
+                ["Mixed vegetables", "ಮಿಶ್ರ ತರಕಾರಿಗಳು", 30, "g", "ಗ್ರಾಂ"],
+                ["Water", "ನೀರು", 150, "ml", "ಮಿಲಿ"]
+            ]
+        },
+
+        upma: {
+            name: "Vegetable Upma",
+            kannada: "ತರಕಾರಿ ಉಪ್ಪಿಟ್ಟು",
+            ingredients: [
+                ["Rava", "ರವೆ", 30, "g", "ಗ್ರಾಂ"],
+                ["Mixed vegetables", "ಮಿಶ್ರ ತರಕಾರಿಗಳು", 25, "g", "ಗ್ರಾಂ"],
+                ["Water", "ನೀರು", 100, "ml", "ಮಿಲಿ"],
+                ["Oil", "ಎಣ್ಣೆ", 3, "ml", "ಮಿಲಿ"]
+            ]
+        },
+
+        dalrice: {
+            name: "Dal Rice",
+            kannada: "ಬೇಳೆ ಅನ್ನ",
+            ingredients: [
+                ["Rice", "ಅಕ್ಕಿ", 30, "g", "ಗ್ರಾಂ"],
+                ["Dal", "ಬೇಳೆ", 15, "g", "ಗ್ರಾಂ"],
+                ["Water", "ನೀರು", 150, "ml", "ಮಿಲಿ"]
+            ]
+        },
+
+        banana: {
+            name: "Banana Milk Mash",
+            kannada: "ಬಾಳೆಹಣ್ಣು ಮತ್ತು ಹಾಲಿನ ಮಿಶ್ರಣ",
+            ingredients: [
+                ["Banana", "ಬಾಳೆಹಣ್ಣು", 50, "g", "ಗ್ರಾಂ"],
+                ["Milk", "ಹಾಲು", 100, "ml", "ಮಿಲಿ"]
+            ]
+        },
+
+        fruit: {
+            name: "Mixed Fruit Bowl",
+            kannada: "ಮಿಶ್ರ ಹಣ್ಣಿನ ಬಟ್ಟಲು",
+            ingredients: [
+                ["Banana", "ಬಾಳೆಹಣ್ಣು", 30, "g", "ಗ್ರಾಂ"],
+                ["Papaya", "ಪಪ್ಪಾಯಿ", 30, "g", "ಗ್ರಾಂ"],
+                ["Apple", "ಸೇಬು", 30, "g", "ಗ್ರಾಂ"]
+            ]
+        }
+
+    };
+
+    function calculateQuantity() {
+
+        const recipeId = document.getElementById("recipe").value;
+        const servings = Number(document.getElementById("servings").value);
+        const result = document.getElementById("result");
+
+        if (!Number.isInteger(servings) || servings < 1 || servings > 100) {
+
+            result.innerHTML =
+                "Please enter a whole number from 1 to 100." +
+                "<span class='kannada'>ದಯವಿಟ್ಟು 1 ರಿಂದ 100 ರವರೆಗಿನ ಪೂರ್ಣ ಸಂಖ್ಯೆಯನ್ನು ನಮೂದಿಸಿ.</span>";
+
+            return;
+        }
+
+        const selectedRecipe = recipes[recipeId];
+
+        let output = "<h3>" + selectedRecipe.name +
+                     " | " + selectedRecipe.kannada + "</h3>";
+
+        output += "<h4>Ingredients for " + servings +
+                  " serving(s) | " + servings +
+                  " ಜನರಿಗೆ ಬೇಕಾದ ಪದಾರ್ಥಗಳು</h4>";
+
+        output += "<ul>";
+
+        selectedRecipe.ingredients.forEach(function(item) {
+
+            const quantity = item[2] * servings;
+
+            output += "<li>" +
+                item[0] + " (" + item[1] + "): " +
+                quantity + " " + item[3] +
+                " (" + item[4] + ")" +
+                "</li>";
+
+        });
+
+        output += "</ul>";
+
+        result.innerHTML = output;
+
+    }
+
+</script>
+
+</body>
+</html>

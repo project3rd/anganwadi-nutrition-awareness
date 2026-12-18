@@ -1,0 +1,245 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Food Groups | ಆಹಾರ ಗುಂಪುಗಳು</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .food-container {
+            display: block;
+            width: 100%;
+            max-width: 1250px;
+            margin: 30px auto;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .food-container h2 {
+            text-align: center;
+            color: #367b39;
+            font-size: 30px;
+        }
+
+        .food-container > p {
+            text-align: center;
+            font-size: 18px;
+            line-height: 1.8;
+        }
+
+        .food-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 25px;
+            width: 100%;
+            margin-top: 30px;
+        }
+
+        .food-card {
+            background: white;
+            padding: 20px;
+            border-radius: 18px;
+            box-shadow: 0 4px 12px #ddd;
+            text-align: center;
+            box-sizing: border-box;
+        }
+
+        .food-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 12px;
+        }
+
+        .food-card h3 {
+            color: #367b57;
+            font-size: 25px;
+            margin: 18px 0 10px;
+        }
+
+        .food-card p {
+            font-size: 17px;
+            line-height: 1.8;
+        }
+
+        .kannada {
+            display: block;
+            color: #555;
+            margin-top: 8px;
+            font-size: 16px;
+        }
+
+        @media (max-width: 800px) {
+            .food-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 550px) {
+            .food-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+<header>
+    <h1>Food Groups | ಆಹಾರ ಗುಂಪುಗಳು</h1>
+    <p>Different Foods for a Healthy Life</p>
+    <p>ಆರೋಗ್ಯಕರ ಜೀವನಕ್ಕಾಗಿ ವಿವಿಧ ಆಹಾರಗಳು</p>
+</header>
+
+
+<!-- NAVIGATION -->
+
+<nav>
+    <a href="index.html">Home | ಮುಖಪುಟ</a>
+    <a href="foodgroups.html">Food Groups | ಆಹಾರ ಗುಂಪುಗಳು</a>
+    <a href="nutrition.html">Nutrition | ಪೌಷ್ಟಿಕಾಂಶ</a>
+    <a href="recipes.html">Recipes | ಅಡುಗೆ ವಿಧಾನಗಳು</a>
+    <a href="weeklymenu.html">Weekly Menu | ವಾರದ ಆಹಾರ ಪಟ್ಟಿ</a>
+    <a href="calculator.html">Quantity Calculator | ಪ್ರಮಾಣ ಲೆಕ್ಕಾಚಾರ</a>
+    <a href="about.html">About Us | ನಮ್ಮ ಬಗ್ಗೆ</a>
+</nav>
+
+
+<!-- FOOD GROUPS -->
+
+<div class="food-container">
+
+    <h2>
+        Different Food Groups | ವಿವಿಧ ಆಹಾರ ಗುಂಪುಗಳು
+    </h2>
+
+    <p>
+        Food groups provide different nutrients required for our body.
+    </p>
+
+    <p class="kannada">
+        ಆಹಾರ ಗುಂಪುಗಳು ನಮ್ಮ ದೇಹಕ್ಕೆ ಅಗತ್ಯವಾದ ವಿವಿಧ
+        ಪೌಷ್ಟಿಕಾಂಶಗಳನ್ನು ಒದಗಿಸುತ್ತವೆ.
+    </p>
+
+
+    <div class="food-grid">
+
+
+        <!-- CEREALS -->
+
+        <div class="food-card">
+
+            <img src="images/cereals.jpg" alt="Cereals">
+
+            <h3>Cereals | ಧಾನ್ಯಗಳು</h3>
+
+            <p>
+                Rice, Wheat, Ragi, Bajra, Wheat Rava
+            </p>
+
+            <p class="kannada">
+                ಅಕ್ಕಿ, ಗೋಧಿ, ರಾಗಿ, ಸಜ್ಜೆ, ಗೋಧಿ ರವೆ
+            </p>
+
+        </div>
+
+
+        <!-- PULSES -->
+
+        <div class="food-card">
+
+            <img src="images/pulses.jpg" alt="Pulses">
+
+            <h3>Pulses | ಬೇಳೆಕಾಳುಗಳು</h3>
+
+            <p>
+                Green Gram, Toor Dal, Chana Dal, Black Gram
+            </p>
+
+            <p class="kannada">
+                ಹೆಸರುಕಾಳು, ತೊಗರಿಬೇಳೆ, ಕಡಲೆಬೇಳೆ, ಉದ್ದಿನಬೇಳೆ
+            </p>
+
+        </div>
+
+
+        <!-- FRUITS -->
+
+        <div class="food-card">
+
+            <img src="images/fruits.jpg" alt="Fruits">
+
+            <h3>Fruits | ಹಣ್ಣುಗಳು</h3>
+
+            <p>
+                Banana, Apple, Mango, Papaya, Guava
+            </p>
+
+            <p class="kannada">
+                ಬಾಳೆಹಣ್ಣು, ಸೇಬು, ಮಾವಿನಹಣ್ಣು, ಪಪ್ಪಾಯಿ, ಸೀಬೆಹಣ್ಣು
+            </p>
+
+        </div>
+
+
+        <!-- VEGETABLES -->
+
+        <div class="food-card">
+
+            <img src="images/vegetables.jpg" alt="Vegetables">
+
+            <h3>Vegetables | ತರಕಾರಿಗಳು</h3>
+
+            <p>
+                Carrot, Beans, Tomato, Spinach, Pumpkin
+            </p>
+
+            <p class="kannada">
+                ಕ್ಯಾರೆಟ್, ಬೀನ್ಸ್, ಟೊಮೇಟೊ, ಪಾಲಕ್ ಸೊಪ್ಪು, ಕುಂಬಳಕಾಯಿ
+            </p>
+
+        </div>
+
+
+        <!-- OTHER FOODS -->
+
+        <div class="food-card">
+
+            <img src="images/otherfoods.jpg" alt="Other Foods">
+
+            <h3>Other Foods | ಇತರೆ ಆಹಾರಗಳು</h3>
+
+            <p>
+                Milk, Eggs
+            </p>
+
+            <p class="kannada">
+                ಹಾಲು, ಮೊಟ್ಟೆ
+            </p>
+
+        </div>
+
+
+    </div>
+
+</div>
+
+
+<!-- FOOTER -->
+
+<footer>
+    <p>Diet and Nutrition Awareness Tool for Anganwadi</p>
+    <p>ಅಂಗನವಾಡಿಗಾಗಿ ಆಹಾರ ಮತ್ತು ಪೌಷ್ಟಿಕಾಂಶ ಅರಿವು ಸಾಧನ</p>
+    <p>ಆರೋಗ್ಯಕರ ಆಹಾರ – ಆರೋಗ್ಯಕರ ಜೀವನ</p>
+</footer>
+
+
+</body>
+</html>
